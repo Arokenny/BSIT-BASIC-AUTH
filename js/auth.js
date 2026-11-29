@@ -1,49 +1,51 @@
+const USERS = [
+  { username: "admin01",   password: "Admin@123",   role: "admin" },
+  { username: "staff01",   password: "Staff@123",   role: "staff" },
+  { username: "student01", password: "Student@123", role: "student" },
+];
+
+// Works from index.html (root) and pages inside /dashboard
+const ROOT = window.location.pathname.includes("/dashboard/") ? "../" : "";
+
+const DASHBOARDS = {
+  admin:   ROOT + "dashboard/admin-dashboard.html",
+  staff:   ROOT + "dashboard/staff-dashboard.html",
+  student: ROOT + "dashboard/student-dashboard.html",
+};
+
 function login(username, password) {
-  let role;
+  const user = USERS.find(
+    (u) => u.username === username && u.password === password
+  );
+  if (!user) return false;
 
-  if (username === "admin" && password === "admin123") {
-    role = "admin";
-  } else {
-    return null;
-  }
-
-  const session = { username: username, role: role };
-  sessionStorage.setItem("session", JSON.stringify(session));
-  return session;
+  sessionStorage.setItem(
+    "currentUser",
+    JSON.stringify({ username: user.username, role: user.role })
+  );
+  window.location.href = DASHBOARDS[user.role];
+  return true;
 }
 
-function getSession() {
-  const savedSession = sessionStorage.getItem("session");
-  if (!savedSession) {
-    return null;
-  }
-
-  try {
-    const session = JSON.parse(savedSession);
-    if (session && session.role === "admin") {
-      return session;
-    }
-  } catch {
-    // If the saved text isn't valid JSON, treat it as signed out.
-  }
-
-  return null;
+function getUser() {
+  return JSON.parse(sessionStorage.getItem("currentUser"));
 }
 
+// Call at the top of every dashboard page
 function requireRole(role) {
-  const session = getSession();
-  if (!session) {
-    window.location.href = "../index.html";
-  } else if (session.role !== role) {
-    if (session.role === "admin") {
-      window.location.href = "admin-dashboard.html";
-    } else {
-      return null;
-    }
+  const user = getUser();
+  if (!user) {
+    window.location.replace(ROOT + "index.html");
+    return null;
   }
+  if (user.role !== role) {
+    window.location.replace(DASHBOARDS[user.role]);
+    return null;
+  }
+  return user;
 }
 
 function logout() {
-  sessionStorage.removeItem("session");
-  window.location.href = "../index.html";
+  sessionStorage.removeItem("currentUser");
+  window.location.href = ROOT + "index.html";
 }
