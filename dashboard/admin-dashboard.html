@@ -1,18 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
-  <p>Role: admin</p>
-  <h1>Welcome to the Admin Dashboard</h1>
-  <button id="logout" type="button">Logout</button>
+  <div class="card">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, <strong id="who"></strong> <span class="badge">admin</span></p>
+    <h3>Manage Users</h3>
+    <ul>
+      <li>admin01 (admin)</li>
+      <li>staff01 (staff)</li>
+      <li>student01 (student)</li>
+    </ul>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+
   <script src="../js/auth.js"></script>
   <script>
-    requireRole("admin");
-    document.getElementById("logout").addEventListener("click", logout);
+    const user = requireRole("admin");
+    if (user) document.getElementById("who").textContent = user.username;
   </script>
 </body>
 </html>
