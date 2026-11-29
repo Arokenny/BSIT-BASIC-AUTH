@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Student Dashboard</h1>
+    <p>Welcome, <strong id="who"></strong> <span class="badge">student</span></p>
+    <h3>My Grades</h3>
+    <ul>
+      <li>Capstone 1: 1.5</li>
+      <li>Web Systems: 1.75</li>
+    </ul>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    const user = requireRole("student");
+    if (user) document.getElementById("who").textContent = user.username;
+  </script>
+</body>
+</html>
